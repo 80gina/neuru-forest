@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>선생님용 · 느루의 잃어버린 나이테</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 800px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+    td, th { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .station { border: 2px dashed var(--brown); border-radius: 12px; padding: 16px; text-align: center; background: #fff; break-inside: avoid; }
+    .station .code { font-size: 40px; font-weight: bold; letter-spacing: 8px; }
+    .station .icon { font-size: 44px; }
+    @media print { .guide { display: none; } }
+  </style>
+</head>
+<body>
+  <header><strong>선생님용 (학생에게 보여 주지 마세요)</strong></header>
+  <main>
+    <div class="guide">
+      <section class="card">
+        <h2>준비와 진행</h2>
+        <ol>
+          <li>이 화면을 <b>인쇄</b>하면 아래 장소 카드 8장만 나옵니다. 오려서 해당 장소에 붙입니다.</li>
+          <li>안전한 범위를 미리 정하고, 차도·물가·높은 곳은 피합니다.</li>
+          <li>모둠당 휴대전화나 태블릿 1대로 게임 화면(index.html)을 엽니다.</li>
+          <li>지도는 아무 순서로나 풀 수 있어서, 모둠마다 다른 곳에서 출발하면 붐비지 않습니다.</li>
+          <li>끝나면 임명장 화면을 인쇄하거나 PDF로 저장합니다. 사진은 각 기기에만 남습니다.</li>
+        </ol>
+        <p class="sub">다시 인쇄: Ctrl+P</p>
+      </section>
+      <section class="card">
+        <h2>정답표</h2>
+        <table><thead><tr><th>장소</th><th>숫자</th><th>정답</th><th>조각</th></tr></thead><tbody id="answers"></tbody></table>
+        <p>마지막 문장: <b id="final"></b></p>
+      </section>
+      <h2>장소 카드 (인쇄용)</h2>
+    </div>
+    <div class="cards" id="cards"></div>
+  </main>
+  <script src="data.js"></script>
+  <script>
+    const cell = (tag, text, className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
+    document.querySelector("#final").textContent = GAME.final.answer;
+    for (const s of GAME.stations) {
+      const row = document.createElement("tr");
+      row.append(cell("td", `${s.icon} ${s.place}`), cell("td", s.code), cell("td", s.answer[0]), cell("td", s.piece));
+      document.querySelector("#answers").append(row);
+      const station = cell("div", "", "station");
+      station.append(cell("div", s.icon, "icon"), cell("div", "느루의 기억이 여기 있어요"), cell("div", s.place, "sub"), cell("div", s.code, "code"));
+      document.querySelector("#cards").append(station);
+    }
+  </script>
+</body>
+</html>

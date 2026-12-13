@@ -1,0 +1,36 @@
+:root { --bg: #f4f1e6; --card: #fffdf6; --ink: #25301f; --sub: #6b7560; --green: #2f6b3c; --brown: #8a5a2b; --line: #ddd6c0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px; background: var(--green); color: #fff; font-size: 15px; }
+main { max-width: 560px; margin: 0 auto; padding: 16px 14px 60px; }
+h1 { font-size: 26px; line-height: 1.35; margin: 8px 0; text-align: center; }
+h2 { font-size: 20px; margin: 4px 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.sub { color: var(--sub); font-size: 15px; }
+.center { text-align: center; }
+.talk { display: flex; gap: 10px; margin-bottom: 10px; }
+.talk .face { flex: none; width: 46px; height: 46px; }
+.bubble { background: var(--card); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 8px 14px; white-space: pre-line; }
+.bubble b { display: block; font-size: 13px; color: var(--brown); }
+input, textarea, button { font: inherit; color: inherit; }
+input, textarea { width: 100%; padding: 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+textarea { resize: vertical; min-height: 80px; }
+button, .button { display: inline-block; width: 100%; padding: 13px; margin-top: 10px; border: 0; border-radius: 12px; background: var(--green); color: #fff; font-weight: bold; cursor: pointer; text-align: center; }
+button.light, .button.light { background: #e6e1cf; color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+.message { min-height: 1.6em; margin: 8px 0 0; color: #a23b1c; font-weight: bold; }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.map button { margin: 0; background: var(--card); color: var(--ink); border: 2px solid var(--line); font-weight: normal; }
+.map button.done { background: #e2eedc; border-color: var(--green); }
+.map .icon { display: block; font-size: 30px; }
+.pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0; }
+.pieces span { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 3px double var(--brown); background: #f3e3c6; font-weight: bold; }
+.pieces span.empty { opacity: .35; }
+canvas { width: 100%; height: 240px; border: 2px dashed var(--brown); border-radius: 12px; background: linear-gradient(#cfe3b8 0 14%, #d9bd92 14%); touch-action: none; }
+img.photo { display: block; max-width: 100%; border-radius: 12px; margin-top: 10px; }
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.album figure { margin: 0; font-size: 13px; white-space: pre-line; }
+.album img { width: 100%; border-radius: 10px; }
+.certificate { border: 8px double var(--brown); text-align: center; }
+.ring { display: block; margin: 0 auto; width: 160px; height: 160px; }
+@media print { header, button, .noprint { display: none; } body { background: #fff; } .card { break-inside: avoid; } }
